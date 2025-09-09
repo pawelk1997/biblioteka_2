@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Lista książek{% endblock %}
+{% block content %}
+<h2>Lista książek</h2>
+
+<h2>Dodaj nową książkę</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    {{ form.title.label }}
+    {{ form.title }}
+    
+    {{ form.authors.label }}
+    {{ form.authors }}
+
+    {{ form.year.label }}
+    {{ form.year }}
+    
+    {{ form.read }} {{ form.read.label }}
+    
+    {{ form.submit }}
+</form>
+<br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Tytuł</th>
+        <th>Autorzy</th>
+        <th>Rok</th>
+        <th>Przeczytana</th>
+        <th>Wypożyczona</th>
+        <th>Akcje</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{% for author in book.authors %}{{ author.first_name }} {{ author.last_name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td>{{ book.published_year }}</td>
+        <td>{{ "Tak" if book.read else "Nie" }}</td>
+        <td>
+            {% if book.is_loaned() %}
+            <span style="color: red;">Tak</span>
+            <form method="POST" action="{{ url_for('main.return_book', book_id=book.id) }}" style="display:inline;">
+                <button type="submit">Zwróć</button>
+            </form>
+            {% else %}
+            Nie
+            <a class="btn" href="{{ url_for('main.loan', book_id=book.id) }}">Pożycz</a>
+            {% endif %}
+        </td>
+        <td>
+            <a class="btn" href="{{ url_for('main.edit', book_id=book.id) }}">Edytuj</a>
+            <form method="POST" action="{{ url_for('main.delete', book_id=book.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Czy na pewno chcesz usunąć tę książkę?');">Usuń</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Wypożycz książkę{% endblock %}
+
+{% block content %}
+<h2>Wypożycz książkę: {{ book.title }}</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    <label for="borrower_name">Imię i nazwisko pożyczającego</label>
+    {{ form.borrower_name }}
+
+    {{ form.submit }}
+    <a class="btn" href="{{ url_for('main.index') }}">↩ Powrót</a>
+</form>
+{% endblock %}

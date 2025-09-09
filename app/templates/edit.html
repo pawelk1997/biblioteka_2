@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edytuj książkę{% endblock %}
+
+{% block content %}
+<h2>Edytuj książkę</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    {{ form.title.label }}
+    {{ form.title }}
+    
+    {{ form.authors.label }}
+    {{ form.authors }}
+
+    {{ form.year.label }}
+    {{ form.year }}
+    
+    {{ form.read.label }}
+    {{ form.read }}
+    
+    {{ form.submit }}
+    <a class="btn" href="{{ url_for('main.index') }}">↩ Powrót</a>
+</form>
+{% endblock %}
